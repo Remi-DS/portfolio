@@ -1,30 +1,39 @@
 # Rémi Touton — Portfolio
 
-**En ligne : <https://remi-ds.github.io/portfolio/>**
+Site portfolio statique de **Rémi Touton**, Product Designer spécialisé en design systems.
 
-Site portfolio statique de Rémi Touton, product designer spécialisé en design systems.
+- **Langue** : français
+- **Ton** : sobre
+- **Stack** : HTML / CSS / JavaScript vanilla (aucun framework, aucun build)
+- **Déploiement** : GitHub Pages via GitHub Actions
 
-Conçu et codé à la main : HTML, CSS et JavaScript natif, sans framework ni build.
-Le site reprend les codes d'un outil de design (curseur collaboratif, sélection,
-tokens interactifs, case studies) au service du contenu.
+## Contenu
+
+Le site reprend l’ensemble des informations du CV et du portfolio :
+- profil / positionnement (Design System, accessibilité, éco-conception, apprentissage IA)
+- 6 projets (Canopée, Refonte AXA.fr, Parcours remboursement, Card Radio, Header Mobile, UI Kit Mon AXA)
+- expérience, formation, compétences, outils, langues, centres d’intérêt
+- contact (email, LinkedIn, GitHub) + CV téléchargeable
 
 ## Structure
 
-```
+```text
 .
-├── index.html                  # page unique
+├── index.html
 ├── assets/
-│   ├── css/style.css           # design tokens, layout, composants, responsive
-│   ├── js/main.js              # curseur, case studies, playground, animations
-│   ├── img/                    # visuels extraits du book + portrait
-│   ├── favicon.svg
-│   └── remi-touton-cv.pdf
-└── README.md
+│   ├── css/style.css      # tokens, layout, composants, responsive
+│   ├── js/main.js         # curseur "Rémi", case studies, interactions
+│   ├── img/               # visuels (book / projets)
+│   ├── cv/Remi-Touton-CV.pdf
+│   └── favicon.svg
+├── .github/workflows/deploy.yml
+├── robots.txt
+└── sitemap.xml
 ```
 
-## Voir le site en local
+## Lancer en local
 
-Aucune dépendance. Un simple serveur statique suffit :
+Aucune dépendance. Depuis la racine du projet :
 
 ```bash
 python3 -m http.server 8000
@@ -32,39 +41,28 @@ python3 -m http.server 8000
 
 Puis ouvrir <http://localhost:8000>.
 
-## Fonctionnalités
+## Personnalisation
 
-- **Curseur collaboratif** façon Figma, avec libellé contextuel (« Voir », « Copier »…).
-- **Case studies** en overlay : contexte, objectif, rôle, résultats, extraits du book.
-- **Playground design system** : tokens copiables, échelle typographique, espacements, composants réels.
-- **Démo IA locale** : transformation de briefs en fiches composant (scriptée, aucun modèle connecté).
-- **Micro-interactions** : reveals au scroll, compteurs, aperçus au survol, boutons magnétiques.
-- **Accessibilité** : navigation clavier, focus visible, contrastes AA, `prefers-reduced-motion`.
-- **Responsive** mobile / tablette / desktop.
+- **Contenu / textes / projets** : `index.html` (sections) et `assets/js/main.js` (objet `CASES` pour les case studies).
+- **Couleurs / typographies / espacements** : variables CSS en haut de `assets/css/style.css` (`:root`).
+- **Images projets** : remplacer/ajouter les fichiers dans `assets/img/` et mettre à jour les références dans `index.html` + `assets/js/main.js`.
+- **CV** : remplacer `assets/cv/Remi-Touton-CV.pdf`.
 
-## Déploiement — GitHub Pages
+## Déploiement (GitHub Pages)
 
-Le site est servi depuis la branche `main`, à la racine du dépôt.
+Repo : `Remi-Portfolio` (owner: `K0upa`)  
+URL cible : `https://k0upa.github.io/Remi-Portfolio/`
 
-- Dépôt : <https://github.com/Remi-DS/portfolio>
-- Pages : branche `main`, dossier `/ (root)`
+1. Pousser sur la branche `main`.
+2. Dans GitHub : **Settings → Pages → Source = GitHub Actions**.
+3. Le workflow `.github/workflows/deploy.yml` publie le site automatiquement.
 
-Pour publier une modification :
+## Notes
 
-```bash
-git add -A
-git commit -m "Mise à jour du contenu"
-git push origin main
-```
-
-GitHub Pages reconstruit le site automatiquement en une minute environ.
-
-## Personnalisation rapide
-
-- Couleurs, typographies, espacements : variables CSS en tête de `assets/css/style.css`.
-- Contenu des case studies : objet `CASES` dans `assets/js/main.js`.
-- Coordonnées : `index.html` (section contact, footer, métadonnées).
+- Le site respecte `prefers-reduced-motion` (animations/cursor réduits).
+- Le numéro de téléphone du CV est volontairement masqué sur le site.
+- La palette peut être ajustée dans les tokens CSS pour correspondre exactement au portfolio Figma.
 
 ---
 
-© 2026 Rémi Touton — remi.touton@gmail.com
+© Rémi Touton — remi.touton@gmail.com
