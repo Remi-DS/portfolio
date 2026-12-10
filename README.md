@@ -5,7 +5,7 @@ Site portfolio statique de **Rémi Touton**, Product Designer spécialisé en de
 - **Langue** : français
 - **Ton** : sobre
 - **Stack** : HTML / CSS / JavaScript vanilla (aucun framework, aucun build)
-- **Déploiement** : GitHub Pages via GitHub Actions
+- **Déploiement** : GitHub Pages (branche `main`, racine)
 
 ## Contenu
 
@@ -19,10 +19,13 @@ Le site reprend l’ensemble des informations du CV et du portfolio :
 
 ```text
 .
-├── index.html
+├── index.html             # version 1 — éditorial chaud
+├── v2.html                # version 2 — planche de design review
 ├── assets/
 │   ├── css/style.css      # tokens, layout, composants, responsive
+│   ├── css/v2.css         # surcharge de la v2 (papier froid + vermillon)
 │   ├── js/main.js         # curseur "Rémi", case studies, interactions
+│   ├── js/v2.js           # interactions de la v2
 │   ├── img/               # visuels (book / projets)
 │   ├── cv/Remi-Touton-CV.pdf
 │   └── favicon.svg
@@ -50,12 +53,18 @@ Puis ouvrir <http://localhost:8000>.
 
 ## Déploiement (GitHub Pages)
 
-Repo : `Remi-Portfolio` (owner: `K0upa`)  
-URL cible : `https://k0upa.github.io/Remi-Portfolio/`
+Repo : `portfolio` (owner: `Remi-DS`)  
+V1 : `https://remi-ds.github.io/portfolio/`  
+V2 : `https://remi-ds.github.io/portfolio/v2.html`
 
 1. Pousser sur la branche `main`.
-2. Dans GitHub : **Settings → Pages → Source = GitHub Actions**.
-3. Le workflow `.github/workflows/deploy.yml` publie le site automatiquement.
+2. Dans GitHub : **Settings → Pages → Source = Deploy from a branch**, branche `main`, dossier `/`.
+3. Le site est publié à la racine ; le tag `v1` fige la première direction.
+
+## Deux directions
+
+- **V1** (`index.html`) : éditorial chaud, papier #F1EFE9, cobalt et lime, Archivo + Instrument Serif.
+- **V2** (`v2.html`) : planche de design review — papier froid, graphite, un seul accent vermillon, spécimen de composant annoté, Instrument Sans + IBM Plex Mono. `noindex` tant qu’elle reste une variante.
 
 ## Notes
 
