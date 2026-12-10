@@ -44,9 +44,11 @@
 
   if (finePointer && !prefersReduced && cursor) {
     root.classList.add("has-cursor");
+    let introPlaying = false;
 
     const showCursor = () => cursor.classList.add("is-visible");
     window.addEventListener("mousemove", (e) => {
+      if (introPlaying) { showCursor(); return; } // intro controls cursor position
       tx = e.clientX; ty = e.clientY;
       if (!cursorActive) { cx = tx; cy = ty; cursorActive = true; }
       showCursor();
@@ -67,18 +69,76 @@
       cursor.classList.remove("is-click");
       void cursor.offsetWidth;
       cursor.classList.add("is-click");
+      introPlaying = false;
     });
 
     document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
     window.addEventListener("blur", () => cursor.classList.remove("is-visible"));
 
     const renderCursor = () => {
-      cx += (tx - cx) * 0.2;
-      cy += (ty - cy) * 0.2;
+      cx += (tx - cx) * (introPlaying ? 0.085 : 0.2);
+      cy += (ty - cy) * (introPlaying ? 0.085 : 0.2);
       cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
       requestAnimationFrame(renderCursor);
     };
     requestAnimationFrame(renderCursor);
+
+    // Signature intro: "Rémi" cursor builds the hero (Figma-like)
+    const runIntro = () => {
+      const hero = document.querySelector(".hero");
+      if (!hero) return;
+      const pts = [
+        { sel: ".eyebrow", label: "Rémi" },
+        { sel: ".hero__title .line:last-child .line__in", label: "Rémi · construit" },
+        { sel: ".hero__lede", label: "Rémi · construit" },
+        { sel: ".hero__actions .btn--primary", label: "Voir les projets" },
+      ];
+      const targets = pts.map(p => ({ el: document.querySelector(p.sel), label: p.label })).filter(p => p.el);
+      if (!targets.length) return;
+      introPlaying = true;
+      cursorActive = true;
+      showCursor();
+      const startRect = hero.getBoundingClientRect();
+      cx = startRect.left + startRect.width * 0.72;
+      cy = startRect.top + startRect.height * 0.28;
+      tx = cx; ty = cy;
+      setCursorLabel("Rémi");
+      let i = 0;
+      const step = () => {
+        if (!introPlaying || i >= targets.length) {
+          introPlaying = false;
+          setCursorLabel("Rémi");
+          cursor.classList.remove("is-active");
+          document.querySelectorAll('.is-building').forEach(n=>n.classList.remove('is-building'));
+          return;
+        }
+        const t = targets[i++];
+        const r = t.el.getBoundingClientRect();
+        tx = Math.min(window.innerWidth - 40, r.left + Math.min(r.width * 0.7, r.width - 20));
+        ty = Math.min(window.innerHeight - 40, r.top + r.height * 0.55);
+        setCursorLabel(t.label);
+        cursor.classList.add("is-active");
+        t.el.classList.add('is-building');
+        // small click pulse at destination
+        setTimeout(() => {
+          if (!introPlaying) return;
+          cursor.classList.remove("is-click");
+          void cursor.offsetWidth;
+          cursor.classList.add("is-click");
+          t.el.classList.remove('is-building');
+        }, 420);
+        setTimeout(step, 900);
+      };
+      setTimeout(step, 450);
+      // safety stop
+      setTimeout(() => { introPlaying = false; cursor.classList.remove("is-active"); }, 4500);
+    };
+
+    // Run intro after loader finishes
+    window.addEventListener("load", () => {
+      const delay = prefersReduced ? 0 : 1700;
+      setTimeout(runIntro, delay);
+    });
   }
 
   /* ---------- Magnetic buttons ---------- */
