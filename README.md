@@ -1,5 +1,7 @@
 # Rémi Touton — Portfolio
 
+**En ligne : <https://remi-ds.github.io/portfolio/>**
+
 Site portfolio statique de Rémi Touton, product designer spécialisé en design systems.
 
 Conçu et codé à la main : HTML, CSS et JavaScript natif, sans framework ni build.
@@ -44,15 +46,18 @@ Puis ouvrir <http://localhost:8000>.
 
 Le site est servi depuis la branche `main`, à la racine du dépôt.
 
+- Dépôt : <https://github.com/Remi-DS/portfolio>
+- Pages : branche `main`, dossier `/ (root)`
+
+Pour publier une modification :
+
 ```bash
-git add .
-git commit -m "Portfolio Rémi Touton"
+git add -A
+git commit -m "Mise à jour du contenu"
 git push origin main
 ```
 
-Dans **Settings → Pages** : Source `Deploy from a branch`, branche `main`, dossier `/ (root)`.
-
-URL : `https://<utilisateur>.github.io/<nom-du-repo>/`
+GitHub Pages reconstruit le site automatiquement en une minute environ.
 
 ## Personnalisation rapide
 
