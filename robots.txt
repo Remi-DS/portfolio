@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://remi-ds.github.io/portfolio/sitemap.xml

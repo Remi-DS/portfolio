@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rémi Touton — Product Designer & Design Systems</title>
+  <meta name="description" content="Rémi Touton, product designer chez AXA France. Design systems, produits accessibles et conception assistée par l’IA. Sélection de projets et résultats." />
+  <meta name="author" content="Rémi Touton" />
+  <meta name="theme-color" content="#F1EFE9" />
+  <link rel="canonical" href="https://remi-ds.github.io/portfolio/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Rémi Touton — Product Designer & Design Systems" />
+  <meta property="og:description" content="Des produits cohérents, à l’échelle d’un système. Design systems, accessibilité et IA." />
+  <meta property="og:image" content="https://remi-ds.github.io/portfolio/assets/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://remi-ds.github.io/portfolio/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://remi-ds.github.io/portfolio/assets/img/og.jpg" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rémi Touton",
+    "jobTitle": "Product Designer",
+    "email": "remi.touton@gmail.com",
+    "telephone": "+33781723833",
+    "address": { "@type": "PostalAddress", "addressLocality": "Rueil-Malmaison", "addressCountry": "FR" },
+    "url": "https://remi-ds.github.io/portfolio/",
+    "image": "https://remi-ds.github.io/portfolio/assets/img/og.jpg",
+    "sameAs": ["https://www.linkedin.com/in/rémi-touton/"],
+    "knowsAbout": ["Design System", "Product Design", "UX Design", "UI Design", "Accessibilité numérique", "Éco-conception", "Intelligence artificielle", "HTML", "CSS"],
+    "worksFor": { "@type": "Organization", "name": "AXA France" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__top">
+        <span class="loader__mark">RT</span>
+        <span class="loader__file">remi-touton.portfolio</span>
+      </div>
+      <div class="loader__bar"><span></span></div>
+      <div class="loader__foot">
+        <span>Design System</span><span>Product Design</span><span>IA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg class="cursor__arrow" width="19" height="22" viewBox="0 0 19 22" fill="none">
+      <path d="M1.5 1.2 17 11.4 9.7 12.6 6.4 20.4 1.5 1.2Z" fill="#F1EFE9" stroke="#12120F" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+    <span class="cursor__label" id="cursorLabel">Rémi</span>
+    <span class="cursor__pulse" id="cursorPulse"></span>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Header -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top">
+      <span class="brand__mark">RT</span>
+      <span class="brand__name">Rémi Touton</span>
+      <span class="brand__file">/ portfolio.fig</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#work" data-cursor="Voir">Projets</a>
+      <a href="#system" data-cursor="Explorer">Système</a>
+      <a href="#ai" data-cursor="Explorer">IA</a>
+      <a href="#about" data-cursor="Lire">À propos</a>
+    </nav>
+
+    <div class="topbar__right">
+      <span class="status"><i aria-hidden="true"></i>Disponible pour échanger</span>
+      <a class="btn btn--primary btn--sm" href="#contact" data-cursor="Écrire">
+        <span>Contact</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">
+        <span class="sr-only">Ouvrir le menu</span>
+        <i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true" inert>
+    <nav aria-label="Navigation mobile">
+      <a href="#work"><span>01</span>Projets</a>
+      <a href="#system"><span>02</span>Système</a>
+      <a href="#ai"><span>03</span>IA</a>
+      <a href="#about"><span>04</span>À propos</a>
+      <a href="#contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="mobile-nav__foot">
+      <a href="mailto:remi.touton@gmail.com">remi.touton@gmail.com</a>
+      <span>Rueil-Malmaison · Paris</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__head">
+        <p class="eyebrow reveal">
+          <span class="eyebrow__dot"></span>
+          Product designer — Design systems &amp; IA
+        </p>
+
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in reveal" style="--d:.05s">Des produits cohérents,</span></span>
+          <span class="line"><span class="line__in reveal" style="--d:.15s"><em>à l’échelle d’un système.</em></span></span>
+        </h1>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="hero__lede reveal" style="--d:.25s">
+            Je suis Rémi Touton, product designer chez AXA France. Je conçois
+            <strong>Canopée</strong>, le design system qui aligne 27 équipes —
+            et j’explore l’IA comme nouveau matériau de conception.
+          </p>
+
+          <div class="hero__actions reveal" style="--d:.35s">
+            <a class="btn btn--primary magnetic" href="#work" data-cursor="Défiler">
+              <span>Découvrir les projets</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="assets/remi-touton-cv.pdf" target="_blank" rel="noopener" data-cursor="PDF">
+              <span>Mon CV</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12v1.5h11V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+          </div>
+
+          <p class="hero__note reveal" style="--d:.45s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c5 2 7 6 7 12M4 4c2 5 6 7 12 7" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m8 13 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            Tout est cliquable — même le curseur.
+          </p>
+        </div>
+
+        <!-- Design system specimen -->
+        <aside class="specimen reveal" style="--d:.3s" aria-label="Aperçu du design system Canopée">
+          <div class="specimen__bar">
+            <span class="specimen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="specimen__name">canopée.design-system</span>
+            <span class="specimen__badge">v2.4</span>
+          </div>
+
+          <div class="specimen__body">
+            <div class="specimen__head">
+              <span class="mono">Fondations / Couleur</span>
+              <span class="specimen__live"><i></i>live</span>
+            </div>
+
+            <div class="specimen__swatches">
+              <button class="sw" style="--c:#2438FF" data-copy="#2438FF" aria-label="Action — copier le token #2438FF" data-cursor="Copier">
+                <span class="sw__chip"></span><span class="sw__name">Action</span>
+              </button>
+              <button class="sw" style="--c:#101A6B" data-copy="#101A6B" aria-label="Encre — copier le token #101A6B" data-cursor="Copier">
+                <span class="sw__chip"></span><span class="sw__name">Encre</span>
+              </button>
+              <button class="sw" style="--c:#DDF247" data-copy="#DDF247" aria-label="Signal — copier le token #DDF247" data-cursor="Copier">
+                <span class="sw__chip"></span><span class="sw__name">Signal</span>
+              </button>
+              <button class="sw" style="--c:#E7E4DC" data-copy="#E7E4DC" aria-label="Surface — copier le token #E7E4DC" data-cursor="Copier">
+                <span class="sw__chip"></span><span class="sw__name">Surface</span>
+              </button>
+            </div>
+
+            <div class="specimen__split">
+              <div class="specimen__type">
+                <span class="mono">Typographie</span>
+                <span class="specimen__aa">Aa</span>
+                <span class="specimen__spec mono">Archivo · 72/72 · −4%</span>
+              </div>
+              <div class="specimen__space">
+                <span class="mono">Espacement</span>
+                <div class="spacebars" aria-hidden="true">
+                  <i style="--w:16%"></i><i style="--w:28%"></i><i style="--w:44%"></i><i style="--w:64%"></i><i style="--w:88%"></i>
+                </div>
+                <span class="specimen__spec mono">base 4 · échelle 4/8/16/24/40</span>
+              </div>
+            </div>
+
+            <div class="specimen__comp">
+              <span class="btn btn--primary btn--demo">Demander un devis
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+              <span class="specimen__focus mono">focus 2px</span>
+            </div>
+
+            <div class="specimen__foot mono">
+              <span>27 équipes</span><span>73 composants</span><span>790 variables</span>
+            </div>
+          </div>
+
+          <span class="specimen__measure mono" aria-hidden="true">420 × 508</span>
+        </aside>
+      </div>
+
+      <div class="hero__bottom">
+        <a class="scroll-hint" href="#stats" data-cursor="Défiler">
+          <span class="scroll-hint__line"><i></i></span>
+          <span class="mono">Défiler pour explorer</span>
+        </a>
+        <div class="hero__loc mono">
+          <span>Rueil-Malmaison</span>
+          <span>48.87° N / 2.18° E</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Design System</span><i>✳</i><span>Product Design</span><i>✳</i><span>Accessibilité</span><i>✳</i><span>Éco-conception</span><i>✳</i><span>Design tokens</span><i>✳</i><span>IA</span><i>✳</i><span>HTML / CSS</span><i>✳</i>
+        <span>Design System</span><i>✳</i><span>Product Design</span><i>✳</i><span>Accessibilité</span><i>✳</i><span>Éco-conception</span><i>✳</i><span>Design tokens</span><i>✳</i><span>IA</span><i>✳</i><span>HTML / CSS</span><i>✳</i>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats" id="stats" aria-label="Résultats clés">
+      <div class="stats__grid">
+        <div class="stat reveal">
+          <span class="stat__value" data-count="27">27</span>
+          <span class="stat__label">équipes utilisent le design system</span>
+        </div>
+        <div class="stat reveal" style="--d:.06s">
+          <span class="stat__value" data-count="73">73</span>
+          <span class="stat__label">composants disponibles et documentés</span>
+        </div>
+        <div class="stat reveal" style="--d:.12s">
+          <span class="stat__value">+13K</span>
+          <span class="stat__label">implémentations Figma par mois</span>
+        </div>
+        <div class="stat reveal" style="--d:.18s">
+          <span class="stat__value">790</span>
+          <span class="stat__label">variables de composants</span>
+        </div>
+        <div class="stat reveal" style="--d:.24s">
+          <span class="stat__value">÷3</span>
+          <span class="stat__label">temps de production moyen</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section work" id="work">
+      <header class="section__head">
+        <p class="section__label reveal"><span>01</span>Sélection</p>
+        <div class="section__intro">
+          <h2 class="section__title reveal">Des projets qui tiennent<br /><em>leurs promesses.</em></h2>
+          <p class="section__lede reveal" style="--d:.1s">
+            Six cas concrets, du design system à l’optimisation de parcours.
+            Les décisions, les contraintes et les résultats — pas seulement les écrans.
+          </p>
+        </div>
+      </header>
+
+      <div class="work__list" id="workList">
+        <article class="work-row reveal" role="button" tabindex="0" data-case="canopee" data-preview="assets/img/book-03.jpg">
+          <span class="work-row__num mono">01</span>
+          <div class="work-row__main">
+            <p class="work-row__kicker mono">Design System · AXA France</p>
+            <h3>Canopée — le socle commun du B2C</h3>
+          </div>
+          <p class="work-row__tags">Tokens · Composants · Documentation</p>
+          <p class="work-row__metric"><strong>27</strong> équipes</p>
+          <span class="work-row__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </article>
+
+        <article class="work-row reveal" role="button" tabindex="0" data-case="axa-home" data-preview="assets/img/book-05.jpg">
+          <span class="work-row__num mono">02</span>
+          <div class="work-row__main">
+            <p class="work-row__kicker mono">Refonte produit · AXA France</p>
+            <h3>La home page qui parle aux Français</h3>
+          </div>
+          <p class="work-row__tags">Data · Ateliers · Éco-conception</p>
+          <p class="work-row__metric"><strong>×2</strong> vitesse</p>
+          <span class="work-row__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </article>
+
+        <article class="work-row reveal" role="button" tabindex="0" data-case="remboursement" data-preview="assets/img/book-10.jpg">
+          <span class="work-row__num mono">03</span>
+          <div class="work-row__main">
+            <p class="work-row__kicker mono">Parcours · Espace client AXA</p>
+            <h3>Demander un remboursement sans se perdre</h3>
+          </div>
+          <p class="work-row__tags">UX · Flow · Web &amp; App</p>
+          <p class="work-row__metric"><strong>3</strong> supports</p>
+          <span class="work-row__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </article>
+
+        <article class="work-row reveal" role="button" tabindex="0" data-case="card-radio" data-preview="assets/img/book-11.jpg">
+          <span class="work-row__num mono">04</span>
+          <div class="work-row__main">
+            <p class="work-row__kicker mono">Optimisation · Parcours auto</p>
+            <h3>Faire comprendre qu’une carte se choisit</h3>
+          </div>
+          <p class="work-row__tags">Composant · Contraste · Conversion</p>
+          <p class="work-row__metric"><strong>+2,1%</strong> passage</p>
+          <span class="work-row__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </article>
+
+        <article class="work-row reveal" role="button" tabindex="0" data-case="header-mobile" data-preview="assets/img/book-12.jpg">
+          <span class="work-row__num mono">05</span>
+          <div class="work-row__main">
+            <p class="work-row__kicker mono">Accessibilité · AXA.fr mobile</p>
+            <h3>Rendre le header lisible pour tous</h3>
+          </div>
+          <p class="work-row__tags">Accessibilité · UI · Mobile</p>
+          <p class="work-row__metric"><strong>+2,8%</strong> espace client</p>
+          <span class="work-row__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </article>
+
+        <article class="work-row reveal" role="button" tabindex="0" data-case="ui-kit" data-preview="assets/img/book-13.jpg">
+          <span class="work-row__num mono">06</span>
+          <div class="work-row__main">
+            <p class="work-row__kicker mono">Application · Mon AXA</p>
+            <h3>Un UI Kit pour l’app qui grandit</h3>
+          </div>
+          <p class="work-row__tags">UI Kit · iOS · Android · Lead</p>
+          <p class="work-row__metric"><strong>2</strong> OS alignés</p>
+          <span class="work-row__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </article>
+      </div>
+
+      <p class="work__hint mono reveal">Cliquez sur un projet pour ouvrir le case study ↗</p>
+    </section>
+
+    <!-- SYSTEM -->
+    <section class="section system" id="system">
+      <header class="section__head">
+        <p class="section__label reveal"><span>02</span>Système</p>
+        <div class="section__intro">
+          <h2 class="section__title reveal">Un design system n’est pas<br /><em>une bibliothèque.</em></h2>
+          <p class="section__lede reveal" style="--d:.1s">
+            C’est un produit : des utilisateurs, des versions, de la dette et des rituels.
+            Mon rôle, c’est de faire dialoguer design et développement pour que le système
+            soit réellement adopté, pas seulement documenté.
+          </p>
+        </div>
+      </header>
+
+      <div class="principles">
+        <article class="principle reveal">
+          <span class="principle__num mono">01</span>
+          <h3>Fondations d’abord</h3>
+          <p>Tokens, variables et états définis avant les composants. Une base stable évite les exceptions.</p>
+        </article>
+        <article class="principle reveal" style="--d:.08s">
+          <span class="principle__num mono">02</span>
+          <h3>Documenter l’usage</h3>
+          <p>Chaque composant a ses règles, ses cas limites et son code. Zeroheight comme source de vérité.</p>
+        </article>
+        <article class="principle reveal" style="--d:.16s">
+          <span class="principle__num mono">03</span>
+          <h3>Prouver l’adoption</h3>
+          <p>Utilisation, contributions, dette : ce qui n’est pas mesuré ne s’améliore pas.</p>
+        </article>
+        <article class="principle reveal" style="--d:.24s">
+          <span class="principle__num mono">04</span>
+          <h3>Accessible par défaut</h3>
+          <p>Contrastes, focus, sémantique et taille de cible intégrés dès la conception — pas après l’audit.</p>
+        </article>
+      </div>
+
+      <!-- Playground -->
+      <div class="ds reveal" aria-label="Playground du design system">
+        <div class="ds__bar">
+          <div class="ds__file mono">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            canopée / playground
+          </div>
+          <div class="ds__tabs" role="tablist" aria-label="Fondations et composants">
+            <button role="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="true" data-tab="colors">Couleurs</button>
+            <button role="tab" id="tab-type" aria-controls="panel-type" aria-selected="false" tabindex="-1" data-tab="type">Typographie</button>
+            <button role="tab" id="tab-space" aria-controls="panel-space" aria-selected="false" tabindex="-1" data-tab="space">Espacement</button>
+            <button role="tab" id="tab-comp" aria-controls="panel-comp" aria-selected="false" tabindex="-1" data-tab="comp">Composants</button>
+          </div>
+          <span class="ds__hint mono" id="dsHint">Cliquez sur un token pour le copier</span>
+        </div>
+
+        <div class="ds__body">
+          <!-- Colors -->
+          <div class="ds__panel" id="panel-colors" role="tabpanel" aria-labelledby="tab-colors">
+            <button class="token" style="--c:#12120F" data-copy="#12120F" data-cursor="Copier">
+              <span class="token__chip"></span>
+              <span class="token__meta"><span class="token__name">Ink / 900</span><span class="token__hex mono">#12120F</span></span>
+            </button>
+            <button class="token" style="--c:#2438FF" data-copy="#2438FF" data-cursor="Copier">
+              <span class="token__chip"></span>
+              <span class="token__meta"><span class="token__name">Action / 600</span><span class="token__hex mono">#2438FF</span></span>
+            </button>
+            <button class="token" style="--c:#101A6B" data-copy="#101A6B" data-cursor="Copier">
+              <span class="token__chip"></span>
+              <span class="token__meta"><span class="token__name">Indigo / 800</span><span class="token__hex mono">#101A6B</span></span>
+            </button>
+            <button class="token" style="--c:#DDF247" data-copy="#DDF247" data-cursor="Copier">
+              <span class="token__chip"></span>
+              <span class="token__meta"><span class="token__name">Signal / 400</span><span class="token__hex mono">#DDF247</span></span>
+            </button>
+            <button class="token" style="--c:#E7E4DC" data-copy="#E7E4DC" data-cursor="Copier">
+              <span class="token__chip"></span>
+              <span class="token__meta"><span class="token__name">Surface / 100</span><span class="token__hex mono">#E7E4DC</span></span>
+            </button>
+            <button class="token" style="--c:#E5484D" data-copy="#E5484D" data-cursor="Copier">
+              <span class="token__chip"></span>
+              <span class="token__meta"><span class="token__name">Danger / 600</span><span class="token__hex mono">#E5484D</span></span>
+            </button>
+          </div>
+
+          <!-- Typography -->
+          <div class="ds__panel" id="panel-type" role="tabpanel" aria-labelledby="tab-type" hidden>
+            <div class="type-row">
+              <span class="type-row__label mono">Display / 72</span>
+              <span class="type-row__sample" style="font-size:clamp(40px,5vw,72px);letter-spacing:-.045em">Design system</span>
+              <span class="type-row__spec mono">Archivo 600 · −4,5%</span>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label mono">Heading / 32</span>
+              <span class="type-row__sample" style="font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em">Une règle, mille usages</span>
+              <span class="type-row__spec mono">Archivo 600 · −2%</span>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label mono">Body / 18</span>
+              <span class="type-row__sample type-row__sample--body">La cohérence naît de contraintes partagées, pas de l’uniformité.</span>
+              <span class="type-row__spec mono">Inter Tight 400 · 1,55</span>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label mono">Mono / 12</span>
+              <span class="type-row__sample mono" style="font-size:12px;letter-spacing:.08em">TOKEN / COLOR / ACTION / 600</span>
+              <span class="type-row__spec mono">JetBrains Mono 500</span>
+            </div>
+          </div>
+
+          <!-- Spacing -->
+          <div class="ds__panel" id="panel-space" role="tabpanel" aria-labelledby="tab-space" hidden>
+            <div class="space-scale">
+              <div class="space-item"><span class="mono">4</span><i style="--w:6%"></i><span class="mono">gap / inline</span></div>
+              <div class="space-item"><span class="mono">8</span><i style="--w:12%"></i><span class="mono">icône / texte</span></div>
+              <div class="space-item"><span class="mono">12</span><i style="--w:19%"></i><span class="mono">padding / sm</span></div>
+              <div class="space-item"><span class="mono">16</span><i style="--w:27%"></i><span class="mono">padding / md</span></div>
+              <div class="space-item"><span class="mono">24</span><i style="--w:42%"></i><span class="mono">gap / bloc</span></div>
+              <div class="space-item"><span class="mono">40</span><i style="--w:64%"></i><span class="mono">section / sm</span></div>
+              <div class="space-item"><span class="mono">64</span><i style="--w:100%"></i><span class="mono">section / lg</span></div>
+            </div>
+            <div class="grid-demo" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Components -->
+          <div class="ds__panel ds__panel--comp" id="panel-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+            <div class="comp-buttons">
+              <span class="mono comp-label">Boutons / variantes</span>
+              <div class="comp-buttons__row">
+                <button class="btn btn--primary"><span>Action principale</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
+                <button class="btn btn--ghost"><span>Secondaire</span></button>
+                <button class="btn btn--text">Tertiaire</button>
+              </div>
+              <div class="comp-buttons__row">
+                <button class="btn btn--primary" disabled><span>Désactivé</span></button>
+                <button class="btn btn--ghost btn--focus"><span>État focus</span></button>
+                <span class="mono comp-note">Cible ≥ 44 px · focus 2 px</span>
+              </div>
+            </div>
+
+            <div class="comp-radio">
+              <div class="comp-radio__head">
+                <span class="mono comp-label">Card radio / avant — après</span>
+                <button class="switch" id="radioSwitch" role="switch" aria-checked="true" aria-label="Afficher la version optimisée">
+                  <span class="switch__track"><i></i></span>
+                  <span class="switch__text mono" id="radioSwitchText">Après</span>
+                </button>
+              </div>
+
+              <div class="radio-demo" id="radioDemo">
+                <div class="radio-card is-selected" data-radio>
+                  <span class="radio-card__dot" aria-hidden="true"></span>
+                  <span class="radio-card__content">
+                    <strong>Immatriculation</strong>
+                    <small>AB-123-CD</small>
+                  </span>
+                </div>
+                <div class="radio-card" data-radio>
+                  <span class="radio-card__dot" aria-hidden="true"></span>
+                  <span class="radio-card__content">
+                    <strong>Marque et modèle</strong>
+                    <small>Renault Clio</small>
+                  </span>
+                </div>
+              </div>
+              <p class="comp-radio__note">
+                <span class="mono">Résultat</span>
+                +2,1% de passage à l’étape suivante, +1,1% de conversion.
+                <span class="mono">1,7M visites / an</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds__foot mono">
+          <span>Atomic Design</span><span>WAI-ARIA</span><span>Zeroheight</span><span>Storybook</span>
+          <span class="ds__foot-right">Démo interactive — les composants sont réels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="section ai" id="ai">
+      <header class="section__head">
+        <p class="section__label reveal"><span>03</span>Design × IA</p>
+        <div class="section__intro">
+          <h2 class="section__title reveal">J’apprends l’IA<br /><em>en la pratiquant.</em></h2>
+          <p class="section__lede reveal" style="--d:.1s">
+            Pas de discours sur la révolution : des expérimentations concrètes,
+            un esprit critique sur ce que ces outils changent vraiment dans
+            le travail de conception — et ce qu’ils ne remplacent pas.
+          </p>
+        </div>
+      </header>
+
+      <div class="ai__grid">
+        <div class="ai__copy">
+          <div class="ai__block reveal">
+            <h3>Ce que j’explore</h3>
+            <ul class="ai__list">
+              <li><span class="mono">01</span>Agents de documentation pour les design systems</li>
+              <li><span class="mono">02</span>Audit d’accessibilité et de contenu assisté</li>
+              <li><span class="mono">03</span>Du brief au wireframe, sans perdre le problème</li>
+              <li><span class="mono">04</span>Prototypage rapide et veille outillée</li>
+            </ul>
+          </div>
+
+          <div class="ai__block reveal" style="--d:.1s">
+            <h3>Ma conviction</h3>
+            <p>
+              L’IA excelle pour produire des variantes et dégager du temps.
+              Elle ne remplace ni la compréhension d’un besoin, ni l’arbitrage,
+              ni la relation avec les équipes. Le design system devient le
+              terrain idéal : des règles explicites, mesurables, automatisables.
+            </p>
+          </div>
+
+          <div class="ai__chips reveal" style="--d:.16s">
+            <span>Figma</span><span>LLM</span><span>MCP</span><span>Prompt design</span><span>Prototypage</span><span>Veille</span>
+          </div>
+        </div>
+
+        <div class="console reveal" style="--d:.12s" aria-label="Démonstration locale d’un assistant de design system">
+          <div class="console__bar">
+            <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono">ds-copilot — démo locale</span>
+            <span class="console__status mono"><i></i>idle</span>
+          </div>
+
+          <div class="console__screen">
+            <p class="console__line mono console__line--dim"># choisissez un brief à transformer en fiche composant</p>
+            <div class="console__output" id="consoleOutput" aria-live="polite"></div>
+          </div>
+
+          <div class="console__prompts" role="group" aria-label="Exemples de briefs">
+            <button class="prompt" data-prompt="button">Documenter un bouton</button>
+            <button class="prompt" data-prompt="contrast">Auditer un contraste</button>
+            <button class="prompt" data-prompt="card">Structurer une carte</button>
+          </div>
+
+          <p class="console__disclaimer mono">
+            Démonstration locale et scriptée : aucun modèle n’est connecté.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <header class="section__head">
+        <p class="section__label reveal"><span>04</span>À propos</p>
+        <div class="section__intro">
+          <h2 class="section__title reveal">Le design comme<br /><em>langage commun.</em></h2>
+        </div>
+      </header>
+
+      <div class="about__grid">
+        <figure class="portrait reveal">
+          <div class="portrait__frame">
+            <img src="assets/img/portrait.jpg" alt="Portrait de Rémi Touton" width="1444" height="2178" loading="lazy" />
+            <span class="portrait__tag mono">Rémi Touton</span>
+            <span class="portrait__corner portrait__corner--tl" aria-hidden="true"></span>
+            <span class="portrait__corner portrait__corner--tr" aria-hidden="true"></span>
+            <span class="portrait__corner portrait__corner--bl" aria-hidden="true"></span>
+            <span class="portrait__corner portrait__corner--br" aria-hidden="true"></span>
+          </div>
+          <figcaption class="mono">Rueil-Malmaison · disponible pour échanger</figcaption>
+        </figure>
+
+        <div class="about__text">
+          <p class="about__lede reveal">
+            UX/UI designer, spécialisé dans la construction et le pilotage de
+            design systems. Je conçois des produits digitaux cohérents,
+            accessibles et pensés pour la performance.
+          </p>
+          <p class="reveal" style="--d:.06s">
+            De la définition des règles de conception jusqu’à leur mise en œuvre
+            dans les composants, mon approche s’appuie sur la collaboration,
+            la rigueur méthodologique et l’intégration continue des retours
+            utilisateurs.
+          </p>
+          <p class="reveal" style="--d:.1s">
+            Ce qui m’intéresse particulièrement : faire dialoguer design et
+            développement pour que les systèmes soient réellement adoptés.
+            J’y ajoute aujourd’hui une nouvelle corde : l’IA, que j’apprends
+            en prototypant.
+          </p>
+
+          <div class="facts reveal" style="--d:.14s">
+            <div class="facts__col">
+              <h3 class="mono">Expertises</h3>
+              <ul class="chips">
+                <li>Design System</li><li>Product Design</li><li>UX / UI</li>
+                <li>Accessibilité</li><li>Éco-conception</li><li>HTML / CSS</li>
+              </ul>
+            </div>
+            <div class="facts__col">
+              <h3 class="mono">Outils</h3>
+              <ul class="chips">
+                <li>Figma</li><li>Storybook</li><li>Zeroheight</li>
+                <li>Suite Adobe</li><li>Webflow</li><li>GitHub</li>
+              </ul>
+            </div>
+            <div class="facts__col">
+              <h3 class="mono">Langues</h3>
+              <ul class="plain">
+                <li><span>Français</span><span class="mono">natif</span></li>
+                <li><span>Anglais</span><span class="mono">B2</span></li>
+              </ul>
+            </div>
+            <div class="facts__col">
+              <h3 class="mono">En dehors</h3>
+              <ul class="plain">
+                <li><span>Voyages</span><span class="mono">Interrail · Asie</span></li>
+                <li><span>Photo argentique</span><span class="mono">35 mm</span></li>
+                <li><span>Électronique</span><span class="mono">réparation</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <a class="btn btn--ghost about__cv" href="assets/remi-touton-cv.pdf" target="_blank" rel="noopener" data-cursor="PDF">
+            <span>Télécharger le CV</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12v1.5h11V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline" id="parcours">
+        <div class="timeline__col">
+          <h3 class="timeline__head mono reveal">Expérience</h3>
+          <article class="tl reveal">
+            <span class="tl__date mono">2023 — aujourd’hui</span>
+            <h4>Product Designer &amp; Lead Design System Prospect</h4>
+            <p class="tl__org">AXA France · Nanterre · CDI</p>
+            <p>Composants, tokens et documentation de Canopée. Coordination design–dev, spécifications Zeroheight, validation Storybook, ateliers de co-conception.</p>
+          </article>
+          <article class="tl reveal">
+            <span class="tl__date mono">2021 — 2023</span>
+            <h4>UX / UI Designer</h4>
+            <p class="tl__org">AXA France · Nanterre · Alternance</p>
+            <p>Parcours et maquettes UX/UI, ateliers et tests utilisateurs. Participation au design system et à la refonte d’AXA.fr.</p>
+          </article>
+          <article class="tl reveal">
+            <span class="tl__date mono">2021 · 6 mois</span>
+            <h4>Graphiste</h4>
+            <p class="tl__org">Trois Prime · Paris · Stage</p>
+            <p>Applications et iconographies. Direction artistique de projets dans le domaine de la santé.</p>
+          </article>
+          <article class="tl reveal">
+            <span class="tl__date mono">2019 · 2 mois</span>
+            <h4>Graphiste</h4>
+            <p class="tl__org">Soon Soon Soon · Paris · Stage</p>
+            <p>Mise en forme de la charte graphique : posts Instagram, goodies et cartes de visite.</p>
+          </article>
+        </div>
+
+        <div class="timeline__col">
+          <h3 class="timeline__head mono reveal">Formation</h3>
+          <article class="tl reveal">
+            <span class="tl__date mono">2021 — 2023</span>
+            <h4>Master interactivité &amp; UX Design</h4>
+            <p class="tl__org">IIM · La Défense</p>
+          </article>
+          <article class="tl reveal">
+            <span class="tl__date mono">2018 — 2021</span>
+            <h4>Bachelor Chef de projet</h4>
+            <p class="tl__org">IIM · La Défense</p>
+          </article>
+          <article class="tl reveal">
+            <span class="tl__date mono">2018</span>
+            <h4>Baccalauréat STI2D — mention Bien</h4>
+            <p class="tl__org">Lycée Richelieu · Rueil-Malmaison</p>
+          </article>
+
+          <div class="tl-note reveal">
+            <span class="mono">En ce moment</span>
+            <p>Apprentissage de l’IA appliquée au design : prototypage, agents, documentation automatisée.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact__top">
+        <p class="section__label section__label--light reveal"><span>05</span>Contact</p>
+        <p class="contact__available reveal"><i></i>Ouvert aux échanges</p>
+      </div>
+
+      <h2 class="contact__title reveal">
+        On construit<br /><em>quelque chose ?</em>
+      </h2>
+
+      <div class="contact__grid">
+        <div class="contact__main reveal">
+          <p>
+            Une refonte, un design system à faire grandir, une équipe à structurer
+            ou simplement envie de parler design et IA — écrivez-moi.
+          </p>
+          <div class="contact__actions">
+            <a class="contact__mail" href="mailto:remi.touton@gmail.com" data-cursor="Écrire">
+              <span>remi.touton@gmail.com</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </a>
+            <button class="btn btn--ghost btn--light" id="copyEmail" data-copy="remi.touton@gmail.com" data-cursor="Copier">
+              <span>Copier l’adresse</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5V3h7v7h-2.5M3 5.5h7v7H3z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="contact__side reveal" style="--d:.1s">
+          <a href="tel:+33781723833" data-cursor="Appeler"><span class="mono">Téléphone</span>+33 7 81 72 38 33</a>
+          <a href="https://www.linkedin.com/in/rémi-touton/" target="_blank" rel="noopener" data-cursor="LinkedIn"><span class="mono">LinkedIn</span>/in/rémi-touton ↗</a>
+          <div><span class="mono">Basé à</span>Rueil-Malmaison · Paris</div>
+        </div>
+      </div>
+
+      <div class="contact__foot mono">
+        <span>Disponible pour un échange</span>
+        <span>Ouvert aux opportunités</span>
+        <a href="#top" data-cursor="Haut">Retour en haut ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__left">
+      <span class="brand__mark brand__mark--sm">RT</span>
+      <p>© 2026 Rémi Touton — Product Designer</p>
+    </div>
+    <p class="footer__credit mono">
+      Conçu et codé à la main · 0 framework · 1 design system
+    </p>
+    <div class="footer__right mono">
+      <span>Dernière mise à jour · 12.2026</span>
+    </div>
+  </footer>
+
+  <!-- Case study overlay -->
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+    <div class="case__scrim" data-close></div>
+    <article class="case__panel">
+      <div class="case__bar">
+        <span class="case__file mono">case-study / <span id="caseSlug">—</span></span>
+        <div class="case__nav">
+          <button class="case__prev" id="casePrev" aria-label="Projet précédent">←</button>
+          <button class="case__next" id="caseNext" aria-label="Projet suivant">→</button>
+          <button class="case__close" data-close data-cursor="Fermer">
+            <span>Fermer</span>
+            <kbd class="mono">Esc</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="case__scroll" id="caseScroll">
+        <div class="case__head">
+          <p class="case__kicker mono" id="caseKicker"></p>
+          <h2 class="case__title" id="caseTitle"></h2>
+          <p class="case__intro" id="caseIntro"></p>
+          <ul class="case__tags" id="caseTags"></ul>
+        </div>
+
+        <div class="case__content" id="caseContent"></div>
+
+        <div class="case__end">
+          <span class="mono">Fin du case study</span>
+          <button class="btn btn--primary" id="caseNextBtn" data-cursor="Suivant">
+            <span>Projet suivant</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="work-preview" id="workPreview" aria-hidden="true">
+    <img alt="" id="workPreviewImg" />
+    <span class="work-preview__tag mono">extrait du book</span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
