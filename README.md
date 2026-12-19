@@ -2,6 +2,9 @@
 
 Site portfolio statique de **Rémi Touton**, Product Designer spécialisé en design systems.
 
+Palette : fond `#FAFAFA`, accent secondaire `#083D77`.  
+Typographies : **Hurme Geometric Sans 4** (titres) et **Inter** (texte).
+
 - **Langue** : français
 - **Ton** : sobre
 - **Stack** : HTML / CSS / JavaScript vanilla (aucun framework, aucun build)

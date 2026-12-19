@@ -31,115 +31,7 @@
     document.body.classList.remove("is-loading");
   });
 
-  /* ---------- Custom Figma-like cursor ---------- */
-  const cursor = $("#cursor");
-  const cursorLabel = $("#cursorLabel");
-  let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-  let tx = cx, ty = cy;
-  let cursorActive = false;
-
-  const setCursorLabel = (text) => {
-    if (cursorLabel.textContent !== text) cursorLabel.textContent = text;
-  };
-
-  if (finePointer && !prefersReduced && cursor) {
-    root.classList.add("has-cursor");
-    let introPlaying = false;
-
-    const showCursor = () => cursor.classList.add("is-visible");
-    window.addEventListener("mousemove", (e) => {
-      if (introPlaying) { showCursor(); return; } // intro controls cursor position
-      tx = e.clientX; ty = e.clientY;
-      if (!cursorActive) { cx = tx; cy = ty; cursorActive = true; }
-      showCursor();
-
-      const target = e.target.closest("[data-cursor]");
-      if (target) {
-        const label = target.getAttribute("data-cursor");
-        if (label && label !== "true") setCursorLabel(label);
-        cursor.classList.add("is-active");
-      } else {
-        cursor.classList.remove("is-active");
-        const t = e.target.closest("a, button, [role='button'], [data-radio], .work-row");
-        setCursorLabel(t ? "Rémi · cliquer" : "Rémi");
-      }
-    }, { passive: true });
-
-    window.addEventListener("mousedown", () => {
-      cursor.classList.remove("is-click");
-      void cursor.offsetWidth;
-      cursor.classList.add("is-click");
-      introPlaying = false;
-    });
-
-    document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
-    window.addEventListener("blur", () => cursor.classList.remove("is-visible"));
-
-    const renderCursor = () => {
-      cx += (tx - cx) * (introPlaying ? 0.085 : 0.2);
-      cy += (ty - cy) * (introPlaying ? 0.085 : 0.2);
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(renderCursor);
-    };
-    requestAnimationFrame(renderCursor);
-
-    // Signature intro: "Rémi" cursor builds the hero (Figma-like)
-    const runIntro = () => {
-      const hero = document.querySelector(".hero");
-      if (!hero) return;
-      const pts = [
-        { sel: ".eyebrow", label: "Rémi" },
-        { sel: ".hero__title .line:last-child .line__in", label: "Rémi · construit" },
-        { sel: ".hero__lede", label: "Rémi · construit" },
-        { sel: ".hero__actions .btn--primary", label: "Voir les projets" },
-      ];
-      const targets = pts.map(p => ({ el: document.querySelector(p.sel), label: p.label })).filter(p => p.el);
-      if (!targets.length) return;
-      introPlaying = true;
-      cursorActive = true;
-      showCursor();
-      const startRect = hero.getBoundingClientRect();
-      cx = startRect.left + startRect.width * 0.72;
-      cy = startRect.top + startRect.height * 0.28;
-      tx = cx; ty = cy;
-      setCursorLabel("Rémi");
-      let i = 0;
-      const step = () => {
-        if (!introPlaying || i >= targets.length) {
-          introPlaying = false;
-          setCursorLabel("Rémi");
-          cursor.classList.remove("is-active");
-          document.querySelectorAll('.is-building').forEach(n=>n.classList.remove('is-building'));
-          return;
-        }
-        const t = targets[i++];
-        const r = t.el.getBoundingClientRect();
-        tx = Math.min(window.innerWidth - 40, r.left + Math.min(r.width * 0.7, r.width - 20));
-        ty = Math.min(window.innerHeight - 40, r.top + r.height * 0.55);
-        setCursorLabel(t.label);
-        cursor.classList.add("is-active");
-        t.el.classList.add('is-building');
-        // small click pulse at destination
-        setTimeout(() => {
-          if (!introPlaying) return;
-          cursor.classList.remove("is-click");
-          void cursor.offsetWidth;
-          cursor.classList.add("is-click");
-          t.el.classList.remove('is-building');
-        }, 420);
-        setTimeout(step, 900);
-      };
-      setTimeout(step, 450);
-      // safety stop
-      setTimeout(() => { introPlaying = false; cursor.classList.remove("is-active"); }, 4500);
-    };
-
-    // Run intro after loader finishes
-    window.addEventListener("load", () => {
-      const delay = prefersReduced ? 0 : 1700;
-      setTimeout(runIntro, delay);
-    });
-  }
+  /* ---------- Custom cursor removed (native cursor) ---------- */
 
   /* ---------- Magnetic buttons ---------- */
   if (finePointer && !prefersReduced) {
@@ -681,12 +573,12 @@
     ],
     contrast: [
       { t: '$ brief "Auditer un texte secondaire"', c: "h" },
-      { t: "> calcul sur #5A574F / #F1EFE9", c: "c" },
+      { t: "> calcul sur #083D77 / #FAFAFA", c: "c" },
       { t: "  ratio     6,3:1   ✓ AA texte courant", c: "k" },
       { t: "  seuil     4,5:1 minimum", c: "" },
-      { t: "> même texte sur #E8E5DC", c: "c" },
+      { t: "> même texte sur #FAFAFA", c: "c" },
       { t: "  ratio     5,7:1   ✓ AA", c: "k" },
-      { t: "  alerte    ne pas descendre sous #7C786E", c: "" },
+      { t: "  alerte    ne pas descendre sous #083D77", c: "" },
       { t: "✓ conforme — aucune correction requise", c: "k" }
     ],
     card: [
