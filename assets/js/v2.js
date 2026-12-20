@@ -4,6 +4,8 @@
 (() => {
   "use strict";
 
+  document.documentElement.classList.add("js");
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -448,6 +450,13 @@
   let activeCase = null;
   let lastFocus = null;
 
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  };
+
   const renderCase = (key) => {
     const data = CASES[key];
     if (!data) return;
@@ -455,44 +464,45 @@
     caseTitle.textContent = data.title;
     caseKicker.textContent = data.kicker;
     caseIntro.textContent = data.intro;
-    caseTags.innerHTML = data.tags.map((t) => `<li>${t}</li>`).join("");
 
-    const metrics = data.metrics.map((m) => `
-      <div class="case-metric">
-        <strong>${m.v}</strong>
-        <span>${m.l}</span>
-        <small>${m.s}</small>
-      </div>`).join("");
+    caseTags.replaceChildren(...data.tags.map((t) => el("li", "", t)));
 
-    const gallery = data.gallery.map((g) => `
-      <figure>
-        <img src="${g.src}" alt="${g.cap}" loading="lazy" />
-        <figcaption>${g.cap}</figcaption>
-      </figure>`).join("");
+    const metrics = el("div", `case-metrics${data.metrics.length === 2 ? " case-metrics--two" : ""}`);
+    data.metrics.forEach((m) => {
+      const item = el("div", "case-metric");
+      item.append(el("strong", "", m.v), el("span", "", m.l), el("small", "", m.s));
+      metrics.append(item);
+    });
 
-    caseContent.innerHTML = `
-      <div class="case-block">
-        <h3>Contexte</h3>
-        <div class="case-block__body">${data.context.map((p) => `<p>${p}</p>`).join("")}</div>
-      </div>
-      <div class="case-block">
-        <h3>Objectif</h3>
-        <div class="case-block__body"><p>${data.mission}</p></div>
-      </div>
-      <div class="case-block">
-        <h3>Rôle</h3>
-        <div class="case-block__body">
-          <ul class="case-list">${data.role.map((r) => `<li>${r}</li>`).join("")}</ul>
-        </div>
-      </div>
-      <div class="case-block">
-        <h3>Résultats</h3>
-        <div class="case-block__body"><div class="case-metrics${data.metrics.length === 2 ? " case-metrics--two" : ""}">${metrics}</div></div>
-      </div>
-      <div class="case-block">
-        <h3>Extraits du book</h3>
-        <div class="case-block__body"><div class="case-gallery">${gallery}</div></div>
-      </div>`;
+    const gallery = el("div", "case-gallery");
+    data.gallery.forEach((g) => {
+      const figure = document.createElement("figure");
+      const img = document.createElement("img");
+      img.src = g.src;
+      img.alt = g.cap;
+      img.loading = "lazy";
+      figure.append(img, el("figcaption", "", g.cap));
+      gallery.append(figure);
+    });
+
+    const block = (title, body) => {
+      const wrap = el("div", "case-block");
+      wrap.append(el("h3", "", title), el("div", "case-block__body", body));
+      return wrap;
+    };
+
+    const role = el("ul", "case-list");
+    data.role.forEach((r) => role.append(el("li", "", r)));
+    const context = document.createDocumentFragment();
+    data.context.forEach((p) => context.append(el("p", "", p)));
+
+    caseContent.replaceChildren(
+      block("Contexte", context),
+      block("Objectif", el("p", "", data.mission)),
+      block("Rôle", role),
+      block("Résultats", metrics),
+      block("Extraits du book", gallery)
+    );
   };
 
   const openCase = (key, trigger) => {
@@ -626,7 +636,7 @@
     if (!script || !output) return;
     runId += 1;
     const myRun = runId;
-    output.innerHTML = "";
+    output.replaceChildren();
     status.classList.add("is-run");
     $(".console__status").lastChild.textContent = "running";
     prompts.forEach((p) => p.classList.toggle("is-active", p.dataset.prompt === name));

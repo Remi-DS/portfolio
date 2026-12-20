@@ -8,6 +8,10 @@
   <meta name="robots" content="noindex" />
   <meta name="author" content="Rémi Touton" />
   <meta name="theme-color" content="#EEF0F1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; object-src 'none'" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
   <link rel="canonical" href="https://remi-ds.github.io/portfolio/v2.html" />
 
   <meta property="og:type" content="website" />
@@ -27,7 +31,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/v2.css" />
-  <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
   {
@@ -125,7 +128,7 @@
               <span>Voir les projets</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
             </a>
-            <a class="btn btn--ghost" href="assets/cv/Remi-Touton-CV.pdf" target="_blank" rel="noopener" data-cursor="PDF" download>
+            <a class="btn btn--ghost" href="assets/cv/Remi-Touton-CV.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF" download>
               <span>Télécharger le CV</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12v1.5h11V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
             </a>
@@ -618,7 +621,7 @@
             </div>
           </div>
 
-          <a class="btn btn--ghost about__cv" href="assets/cv/Remi-Touton-CV.pdf" target="_blank" rel="noopener" data-cursor="PDF" download>
+          <a class="btn btn--ghost about__cv" href="assets/cv/Remi-Touton-CV.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF" download>
             <span>Télécharger le CV</span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12v1.5h11V12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </a>
@@ -710,8 +713,8 @@
         </div>
 
         <div class="contact__side reveal" style="--d:.1s">
-          <a href="https://www.linkedin.com/in/r%C3%A9mi-touton" target="_blank" rel="noopener" data-cursor="LinkedIn"><span class="mono">LinkedIn</span>/in/rémi-touton ↗</a>
-          <a href="https://github.com/Remi-DS" target="_blank" rel="noopener" data-cursor="GitHub"><span class="mono">GitHub</span>@Remi-DS ↗</a>
+          <a href="https://www.linkedin.com/in/r%C3%A9mi-touton" target="_blank" rel="noopener noreferrer" data-cursor="LinkedIn"><span class="mono">LinkedIn</span>/in/rémi-touton ↗</a>
+          <a href="https://github.com/Remi-DS" target="_blank" rel="noopener noreferrer" data-cursor="GitHub"><span class="mono">GitHub</span>@Remi-DS ↗</a>
           <div><span class="mono">Basé à</span>Rueil-Malmaison · Paris</div>
         </div>
       </div>
