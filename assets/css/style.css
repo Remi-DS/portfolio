@@ -298,12 +298,6 @@ body::after {
 }
 .hero__lede strong { color: var(--ink); font-weight: 600; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 4vh, 36px); }
-.hero__note {
-  display: flex; align-items: center; gap: 8px; margin-top: 26px;
-  font-family: var(--font-mono); font-size: 10.5px; color: rgba(8,61,119,0.68);
-}
-.hero__note svg { width: 26px; height: 20px; color: var(--blue); transform: rotate(-8deg); }
-
 /* Specimen card */
 .specimen {
   position: relative; width: 100%; max-width: 430px; margin-left: auto;
@@ -373,7 +367,6 @@ body::after {
 .scroll-hint { display: flex; align-items: center; gap: 12px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(8,61,119,0.68); }
 .scroll-hint__line { width: 1px; height: 36px; background: var(--line-strong); position: relative; overflow: hidden; }
 .scroll-hint__line i { position: absolute; top: -50%; left: 0; width: 100%; height: 50%; background: var(--blue); animation: scrollLine 2.2s var(--ease) infinite; }
-@keyframes scrollLine { 0% { top: -50%; } 60%,100% { top: 100%; } }
 .hero__loc { display: flex; flex-direction: column; gap: 2px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.03em; color: rgba(8,61,119,0.68); text-align: right; }
 
 /* Reveal */
@@ -909,7 +902,7 @@ body::after {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .js .reveal { opacity: 1; transform: none; }
   .ticker__track { animation: none; }
-  .scroll-hint__line i { display: none; }
+
   .work-preview { display: none; }
 }
 

@@ -80,31 +80,6 @@
     revealEls.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- Counters ---------- */
-  const counters = $$("[data-count]");
-  const runCounter = (el) => {
-    const target = Number(el.dataset.count);
-    if (!Number.isFinite(target)) return;
-    if (prefersReduced) { el.textContent = String(target); return; }
-    const dur = 1000;
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(target * eased));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  if ("IntersectionObserver" in window) {
-    const co = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { runCounter(entry.target); co.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((el) => co.observe(el));
-  }
-
   /* ---------- Toast ---------- */
   const toast = $("#toast");
   let toastTimer;
