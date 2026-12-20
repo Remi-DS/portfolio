@@ -24,7 +24,7 @@ if grep -rn 'innerHTML\|eval(\|new Function' assets/js; then
 fi
 
 # Fichiers d'environnement jamais versionnés
-if git ls-files | grep -E '(^|/)\.env'; then
+if git ls-files | grep -E '(^|/)\.env' | grep -v '\.env\.example$'; then
   fail "fichier .env versionné"
 fi
 
